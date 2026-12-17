@@ -26,3 +26,30 @@ function ct {
       } | Out-File $out -Encoding utf8
   nvim $out
 }
+
+function vi($name) {
+  Set-Location ~\oneplatformmicro
+  nvim "+Project $name"
+}
+
+function initlua {
+  nvim "$env:LOCALAPPDATA\nvim\init.lua"
+}
+
+function cdlua {
+  cd "$env:LOCALAPPDATA\nvim"
+}
+
+function lazypush($commit_msg) {
+    git add *
+    git commit -m "$commit_msg"
+    git push
+}
+
+Set-PSReadLineOption -EditMode Emacs
+Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
+
+
+
+
+Import-Module posh-git
